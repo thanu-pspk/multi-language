@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Finance Tracker — Multi-Language</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+    .app { max-width: 1200px; margin: auto; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; background: #4a86e8; color: white; padding: 12px; }
+    .btn { padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; }
+    .ghost { background: white; color: black; }
+    .card { background: white; padding: 16px; border-radius: 8px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1 id="appTitle">muti-language support page</h1>
+      <div>
+        <select id="langSelect" class="btn ghost">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Login -->
+    <section class="card">
+      <h2 class="auth-title" id="welcomeText">Welcome Back</h2>
+      <input id="loginUser" type="text" placeholder="Username"><br><br>
+      <input id="loginPass" type="password" placeholder="Password"><br><br>
+      <button id="doLogin" class="btn">Sign In</button>
+      <button id="doSignup" class="btn ghost">Sign Up</button>
+    </section>
+
+    <!-- Profile -->
+    <section class="card">
+      <h2 id="profileTitle">Your Profile</h2>
+      <label id="incomeLabel">Monthly Income (₹)</label>
+      <input type="number"><br><br>
+      <label id="goalLabel">Savings Goal (₹)</label>
+      <input type="number"><br><br>
+     
+    </section>
+  <script>
+    // ========== TRANSLATIONS ==========
+    const TRANSLATIONS = {
+      en: {
+        appTitle: "muti-language support page",
+        welcome: "Welcome Back",
+        signIn: "Sign In",
+        signUp: "Sign Up",
+        income: "Monthly Income (₹)",
+        goal: "Savings Goal (₹)",
+        transactions: "Transactions",
+        investmentOptions: "Investment Options",
+        profile: "Your Profile"
+      },
+      hi: {
+        appTitle: "बहु-भाषा समर्थन पृष्ठ",
+        welcome: "वापस स्वागत है",
+        signIn: "साइन इन करें",
+        signUp: "साइन अप करें",
+        income: "मासिक आय (₹)",
+        goal: "बचत लक्ष्य (₹)",
+        transactions: "लेन-देन",
+        investmentOptions: "निवेश विकल्प",
+        profile: "आपकी प्रोफ़ाइल"
+      },
+      ta: {
+        appTitle: "பல மொழி ஆதரவு பக்கம்",
+        welcome: "மீண்டும் வரவேற்கிறோம்",
+        signIn: "உள்நுழையவும்",
+        signUp: "பதிவு செய்யவும்",
+        income: "மாதாந்திர வருமானம் (₹)",
+        goal: "சேமிப்பு இலக்கு (₹)",
+        transactions: "பரிவர்த்தனைகள்",
+        investmentOptions: "முதலீட்டு விருப்பங்கள்",
+        profile: "உங்கள் சுயவிவரம்"
+      },
+      te: {
+        appTitle: "బహుళ భాషా మద్దతు పేజీ",
+        welcome: "తిరిగి స్వాగతం",
+        signIn: "ప్రవేశించండి",
+        signUp: "ఖాతా సృష్టించండి",
+        income: "నెలవారీ ఆదాయం (₹)",
+        goal: "సేవింగ్స్ లక్ష్యం (₹)",
+        transactions: "లావాదేవీలు",
+        investmentOptions: "పెట్టుబడి ఎంపికలు",
+        profile: "మీ ప్రొఫైల్"
+      }
+    };
+
+    // ========== LANGUAGE SWITCH ==========
+    function applyLanguage(lang) {
+      const t = TRANSLATIONS[lang] || TRANSLATIONS['en'];
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("welcomeText").textContent = t.welcome;
+      document.getElementById("doLogin").textContent = t.signIn;
+      document.getElementById("doSignup").textContent = t.signUp;
+      document.getElementById("incomeLabel").textContent = t.income;
+      document.getElementById("goalLabel").textContent = t.goal;
+      document.getElementById("transactionsTitle").textContent = t.transactions;
+     
+      document.getElementById("profileTitle").textContent = t.profile;
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const selectedLang = e.target.value;
+      localStorage.setItem("pf_lang", selectedLang);
+      applyLanguage(selectedLang);
+    });
+
+    // Load saved language on startup
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem("pf_lang") || "en";
+      document.getElementById("langSelect").value = savedLang;
+      applyLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>
